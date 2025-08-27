@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Enter Number</title>
+    <script>
+        async function submitAndClose(event) {
+            event.preventDefault(); // Prevent normal form submission
+
+            const form = event.target;
+            const formData = new FormData(form);
+
+            try {
+                const response = await fetch(form.action, {
+                    method: form.method,
+                    body: formData,
+                });
+
+                if (response.ok) {
+                    // Close the window/tab after successful submission
+                    window.close();
+
+                    // If window.close() is blocked (most browsers), try redirecting:
+                    setTimeout(() => {
+                        window.location.href = '/scan'; // or wherever you want
+                    }, 500);
+                } else {
+                    alert('Submission failed: ' + response.statusText);
+                }
+            } catch (error) {
+                alert('Error submitting form: ' + error);
+            }
+        }
+    </script>
+</head>
+<body>
+    <h3>Enter item quantity for: {{ column_title }} (Column {{ scanned_code }})</h3>
+    <form action="{{ url_for('submit_number') }}" method="POST" onsubmit="submitAndClose(event)">
+        <input type="hidden" name="scanned_code" value="{{ scanned_code }}">
+        <label for="user_number">Qty of {{ column_title }}:</label>
+        <input type="text" id="user_number" name="user_number" required pattern="\d+">
+        <button type="submit">Submit</button>
+    </form>
+</body>
+</html>

@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Scan Received</title>
+  <script>
+    // Try to close the window after 2 seconds
+    setTimeout(() => {
+      window.close();
+      // For some browsers where window.close() is blocked,
+      // you can try to redirect to about:blank as fallback
+      setTimeout(() => { window.location.href = 'about:blank'; }, 0);
+    }, 0);
+  </script>
+</head>
+<body>
+  <p>Barcode received successfully!</p>
+</body>
+</html>
